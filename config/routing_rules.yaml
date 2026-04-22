@@ -1,0 +1,7 @@
+routes:
+  - condition: 'task_type == "coding"'
+    model: gpt-4
+  - condition: 'latency_requirement < 200'
+    model: mistral
+  - condition: 'default'
+    model: mistral

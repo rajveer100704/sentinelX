@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelx-governance"
+version = "0.2.1"
+description = "Enterprise AI Control Plane for Safe, Reliable, and Observable LLM Governance"
+readme = "README.md"
+requires-python = ">=3.9"
+
+authors = [
+    { name = "Rajveer Singh Saggu" }
+]
+
+license = { text = "MIT" }
+
+keywords = ["ai", "llm", "security", "governance", "observability", "control-plane"]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Framework :: FastAPI",
+    "Topic :: Software Development :: Libraries",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+]
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "requests",
+    "httpx",
+    "prometheus-client",
+    "redis",
+    "python-multipart",
+    "pydantic",
+    "PyYAML",
+    "openai"
+]
+
+[project.urls]
+Homepage = "https://github.com/rajveer100704/sentinelx"
+Documentation = "https://github.com/rajveer100704/sentinelx"
+Source = "https://github.com/rajveer100704/sentinelx"
+
+[project.scripts]
+sentinelx = "sentinelx.api.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "black",
+    "ruff"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sentinelx*"]
+
+[tool.setuptools]
+include-package-data = true

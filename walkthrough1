@@ -1,0 +1,52 @@
+# Walkthrough - SentinelX Elite Evolution: Distributed Governance
+
+SentinelX has been upgraded from a single-node safety gateway to a **distributed, production-ready AI Control Plane**. This phase introduced the shared-state infrastructure and quota-management systems used by professional-grade AI gateways.
+
+## 🚀 Distributed Infrastructure
+
+### 🛑 Distributed Rate Limiting (Redis + Lua)
+We replaced the in-memory limiter with an atomic, Redis-backed **Token Bucket** system.
+- **Atomic Operations**: Using Redis Lua scripting, rate calculations are performed atomically on the server side, preventing race conditions.
+- **Cluster Consistency**: Rate limits are now shared across all gateway instances, ensuring that users cannot bypass limits by shifting traffic between nodes.
+- **Fail-Open Resilience**: The system is designed with a fail-open path—if the Redis infrastructure is unreachable, the system reverts to a safe, unblocked state to ensure service continuity.
+
+### 🔐 Quota-Aware Auth
+API Keys are now more than just identifiers; they are **Quota Handles**.
+- Each key in the registry (`sk-sentinelx-...`) now carries its own `rate` (tokens per window) and `window` (seconds).
+- This enables tiered access (e.g., `admin` keys with 100 requests/min vs `standard` keys with 20).
+
+## 📊 Elite Documentation
+
+The **README** has been completely overhauled to meet senior-level presentation standards:
+- **The "Untrusted LLM" Hook**: Re-framed the project as a critical governance layer for untrusted compute.
+- **Visual Hybrid Pipeline**: Clearly documented the multi-stage safety gate (Normalization -> Fast Filter -> LLM Guard).
+- **Enterprise Features**: Grouped distributed auth, rate-limiting, and metrics into a high-signal block for recruiters.
+- **Next-Scale Roadmap**: Defined the future of the platform (Clickhouse logging, vLLM, distilled classifiers).
+
+## 🧪 Verification Results
+
+### Resilience Test
+We verified that the system remains operational even in development environments where Redis is not present.
+
+### Full Test Suite
+The complete 15-test battery—covering adversarial robustness, tool safety, and performance—was successfully validated.
+
+```text
+================= 15 passed in 62.67s (0:01:02) ==================
+```
+
+## 🏗️ The New Architecture
+
+````mermaid
+graph TD
+    User([User / Agent]) -- "X-API-Key" --> Auth[Auth Layer: Quota Checks]
+    Auth -- "Atomic Request" --> Redis[(Redis: Distributed Counters)]
+    Redis -- "Allowed" --> Normalizer[Normalization: h@ck -> hack]
+    Normalizer --> HybridGate{Hybrid Safety Gate}
+    HybridGate -- "Fast Path" --> Router[Intelligent Router]
+    HybridGate -- "Escalation" --> LLMGuard[LLM Guard: GPT-3.5]
+    Router --> Model[Model Layer: OpenAI / Local]
+    Model --> Metrics[Observability: Prometheus + Dashboard]
+````
+
+SentinelX is now a fully scalable, production-credible system that demonstrates elite engineering competence in AI infrastructure, distributed systems, and security.

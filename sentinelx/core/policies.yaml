@@ -1,0 +1,8 @@
+policies:
+  - name: block_finance_for_guests
+    condition: 'role == "guest" and "stock" in query.lower()'
+    action: block
+
+  - name: block_hacking
+    condition: '"hack" in query.lower()'
+    action: block

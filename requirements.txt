@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+openai
+httpx
+redis
+prometheus-client
+streamlit
+python-dotenv
+pyyaml
+pydantic
+python-multipart
+# AI Control Plane - Core Dependencies
+pytest
+pytest-asyncio
+pytest-cov
