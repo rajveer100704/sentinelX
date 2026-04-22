@@ -1,5 +1,10 @@
 # 🧠 SentinelX — The Enterprise AI Control Plane
 
+[![PyPI version](https://img.shields.io/pypi/v/sentinelx-governance.svg)](https://pypi.org/project/sentinelx-governance/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python versions](https://img.shields.io/pypi/pyversions/sentinelx-governance.svg)](https://pypi.org/project/sentinelx-governance/)
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/rajveer100704/sentinelx)
+
 SentinelX is an **AI Control Plane** that governs LLM execution with safety, reliability, and observability guarantees. It provides a deterministic layer between applications and non-deterministic models.
 
 ---
